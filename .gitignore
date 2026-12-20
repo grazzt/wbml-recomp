@@ -1,0 +1,20 @@
+# ROMs, dumps, traces, recordings: never commit game-derived content
+*.zip
+*.7z
+roms/
+build/
+traces/
+dumps/
+recordings/
+*.wav
+*.png
+*.state
+
+# build artifacts
+out/
+build-*/
+cmake-build-*/
+.cache/
+compile_commands.json
+
+__pycache__/

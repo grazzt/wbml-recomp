@@ -1,0 +1,41 @@
+# Seed entry points for the Z80 recompiler — SOUND CPU (bank 0).
+# The sound CPU (sound.bin, epr-11037.126) is a plain Z80 @ 4 MHz co-scheduled
+# with the main CPU (see tools/soundrun / src/runtime/sound.cpp). Its entry
+# points, mirroring the main CPU's reset/irq/nmi vectors:
+#   0:0000 reset — reset vector (di; ld sp,$8400; jp $0097)
+#   0:0038 irq   — IRQ handler
+#   0:0066 nmi   — NMI handler (sound_control bit7 -> take_nmi -> 0x0066)
+# One address per line; '#' comments. Format: [bank:]addr [name]
+0:0000 reset
+0:0038 irq
+0:0066 nmi
+# Voice-dispatch jump table at 0x05DE (32 entries, DATA view — the program reads
+# it at runtime, so the static descent cannot see it; same pattern as the main
+# ROM's $141A table, HANDOFF fact 31). The table's 20 unique handler targets,
+# seeded so the descent decodes each handler from its entry:
+#   0x05DE:0641 0x05E0:0650 0x05E2:066D 0x05E4:0675 0x05E6:0691 0x05E8:06AC
+#   0x05EA:06CC 0x05EC:06D3 0x05EE..0x05FC:06DD(x9) 0x05FE:06EA 0x0600:06F8
+#   0x0602:0707 0x0604:071A 0x0606:071F 0x0608:0724 0x060A:0729 0x060C:072E
+#   0x060E:0657 0x0610..0x061A:064F(x6) 0x061C:0733
+# Found by the audio host's first long run: SOUND FATAL (bank=0, addr=0x0641)
+# at sound-CPU T=5,403,361 — beyond the T=1M soundparity window.
+0:0641 tbl_v0
+0:064F tbl_v1
+0:0650 tbl_v2
+0:0657 tbl_v3
+0:066D tbl_v4
+0:0675 tbl_v5
+0:0691 tbl_v6
+0:06AC tbl_v7
+0:06CC tbl_v8
+0:06D3 tbl_v9
+0:06DD tbl_va
+0:06EA tbl_vb
+0:06F8 tbl_vc
+0:0707 tbl_vd
+0:071A tbl_ve
+0:071F tbl_vf
+0:0724 tbl_v10
+0:0729 tbl_v11
+0:072E tbl_v12
+0:0733 tbl_v13

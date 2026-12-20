@@ -1,0 +1,64 @@
+# Seed entry points for the Z80 recompiler (main CPU, bank 0 unless noted).
+# One address per line; '#' comments. Format: [bank:]addr [name]
+0:0000 reset
+0:0008 rst08
+0:0010 rst10
+0:0018 rst18
+0:0020 rst20
+0:0028 rst28
+0:0030 rst30
+0:0038 im1_vector
+0:0066 nmi_vector
+# --- harvest from MAME tracer goes below (tools/mame-plugins/wbtrace) ---
+# Jump-table targets: the dispatch table at $141A (DATA view) holds 6 handler
+# entry points, read at runtime by the RST/dispatch path (the static descent
+# cannot see them — they are reached only via the table, so without these seeds
+# the whole $142D-$14F5 handler region runs through the interpreter fallback).
+# Merged in per PROMPT §3.4 ("pattern-match tables, then merge in targets
+# observed"); with them the descent decodes the region statically and the
+# fallback never fires (fallback_steps=0 over 661 frames, parity intact).
+0:142D jt141A_h0
+0:1434 jt141A_h1
+0:1478 jt141A_h2
+0:1483 jt141A_h3
+0:14C0 jt141A_h4
+0:14E7 jt141A_h5
+# Code beyond the 661-frame parity window, found by the audio host's long
+# (900-frame) run: frame 683 dispatched to 0x48B2 with no recompiled code
+# (rule 2 hard error). Seeded so the descent decodes it + its static cone.
+0:48B2
+0:4797
+0:48D7
+0:6E3C
+0:3680
+0:35E7
+0:67E9
+0:67B7
+0:48CE
+0:3721
+0:389A
+0:161D
+0:3CA8
+0:3993
+0:29B0
+0:361C
+0:7782
+0:7C7A
+0:4913
+0:3977
+0:4855
+0:2C22
+0:7896
+0:78D5
+0:7A69
+0:78D6
+0:790C
+0:7A60
+0:3DA2
+0:4484
+0:44CD
+0:4A6C
+0:59C4
+0:5187
+0:5A02
+0:4805
