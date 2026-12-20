@@ -9,7 +9,7 @@ local exports = {
 	version = '0.0.1',
 	description = 'WBML per-frame RAM hash capture for M1 parity',
 	license = 'BSD-3-Clause',
-	author = { name = 'wbml-recomp' } }
+	author = { name = 'Qwen 4 35B-A3B Q4' } }
 
 local ramhash = exports
 

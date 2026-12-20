@@ -3,7 +3,7 @@
 		"name": "ramhash",
 		"description": "WBML per-frame RAM hash capture for M1 parity",
 		"version": "0.0.1",
-		"author": "wbml-recomp",
+		"author": "Qwen 4 35B-A3B Q4",
 		"type": "plugin",
 		"start": "false"
 	}
