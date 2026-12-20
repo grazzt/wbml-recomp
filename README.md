@@ -39,9 +39,9 @@ project spec: *"no interpreter in the shipped build"*; this is `nm`-verified, se
 - **The game ROM** — `wbml.zip` (the *Wonder Boy in Monster Land* set) in the repo root, *or*
   pre-staged decrypted images in `build/import/*.bin`. The ROM is **not** redistributed here.
 
-**To run the prebuilt Windows binary**
-- Windows 10/11 x64
-- `SDL3.dll` next to the executable (bundled in the release; also built by `scripts/build_windows.sh`)
+**To build the Windows binary** (cross-compiled from Linux — no binary is distributed)
+- `mingw-w64` (`sudo apt install mingw-w64`), plus everything above
+- Run it on Windows 10/11 x64 with `SDL3.dll` next to the exe (built for you by `scripts/build_windows.sh`)
 
 ---
 
@@ -143,17 +143,26 @@ audio and video stay in sync. `bgra` matches the host's little-endian ARGB8888 b
 
 ## Windows
 
-A prebuilt x64 binary is attached to the project **release** (`wbml_recompiled_win64.exe` +
-`SDL3.dll`). Put both in the same folder and double-click / run from a terminal. The executable
-statically links the C++ runtime, so the only DLL it needs is `SDL3.dll`.
+No prebuilt binary is distributed: the executable embeds code recompiled from the game ROM, so
+you build it yourself from a ROM you own. The Windows build is cross-compiled on Linux with
+MinGW-w64 and produces `wbml_recompiled_win64.exe` + `SDL3.dll`. The exe statically links the
+C++ runtime, so the only DLL it needs is `SDL3.dll`.
 
-To build it yourself on Linux (MinGW-w64 cross-compile):
+Steps (on Linux, from the repo root):
+
+1. Provide the ROM (`wbml.zip` in the repo root) and install the toolchain:
+   `sudo apt install mingw-w64 cmake git libssl-dev zlib1g-dev`
+2. Fetch SDL3 sources once by configuring the Linux host build (CMake downloads them into
+   `build-host/_deps/sdl3-src`), or set `SDL3_SRC=/path/to/SDL3-source` to use your own checkout.
+3. Generate the emits, then cross-compile:
 
 ```sh
-sudo apt install mingw-w64
-scripts/build_recompiled.sh      # first: produces the emits
+scripts/build_recompiled.sh      # first: produces the emits (also configures build-host/ and fetches SDL3)
 scripts/build_windows.sh         # cross-compiles SDL3 + host -> build-win/
 ```
+
+4. Copy `build-win/wbml_recompiled_win64.exe` and `build-win/SDL3.dll` to your Windows machine
+   (same folder) and run the exe from a terminal or double-click it.
 
 `scripts/build_windows.sh` cross-compiles SDL3 (shared) and the host with `x86_64-w64-mingw32-g++`,
 deliberately **excluding** the interpreter TU (`z80_interp.cpp`) and `sound.cpp` so the Windows
