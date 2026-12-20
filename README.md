@@ -242,7 +242,7 @@ PROGRESS.md          append-only progress log
 Every line of this repository — the Z80 static recompiler, the co-scheduling recompiled host,
 the SDL3 video/input/audio layer, the parity & fidelity harnesses, the Windows cross-build,
 the recording tooling and this README — was written by a **local large language model,
-Qwen 4 35B-A3B, quantized to Q4**, over a long working session totalling on the order of **20–25 million
+Qwen 4 35B-A3B, quantized to Q4**, over several nights of work totalling on the order of **20–25 million
 tokens** of context, tool calls and self-correction. The model ran **100% at home** — entirely
 offline on a mediocre gaming PC, with no cloud API or hosted service involved. No hand-written game code went into it:
 the model reverse-engineered behaviour against MAME 0.264 as a behavioural oracle and proved
